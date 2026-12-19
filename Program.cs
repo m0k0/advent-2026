@@ -2,7 +2,7 @@
 
 Console.Clear();
 
-var solver = new Day01Solver();
+Solver solver = new Day01Solver();
 var result = await solver.Solve("full", Variant.PartTwo);
 
 
