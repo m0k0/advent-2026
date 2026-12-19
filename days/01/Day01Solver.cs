@@ -23,7 +23,7 @@ public class Day01Solver
 
 
 
-    public async Task<Result<string>> Solve(string inputName)
+    public async Task<Result<string>> Solve(string inputName, Variant variant = Variant.PartOne)
     {
 
         var inputPath = GetInputPath(inputName);
@@ -55,8 +55,16 @@ public class Day01Solver
             }
         }
 
-        var top3ids = idCounts
-            .OrderByDescending(x => x.Value)
+        var sortedIds = idCounts.AsEnumerable();
+        if (variant == Variant.PartOne)
+        {
+            sortedIds = sortedIds.OrderByDescending(x => x.Value);
+        } else if (variant == Variant.PartTwo) 
+        {
+            sortedIds = sortedIds.OrderBy(x => x.Value);
+        }
+        
+        var top3ids = sortedIds
             .Take(3)
             .Select(x => x.Key)
             .ToArray();
