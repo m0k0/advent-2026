@@ -1,5 +1,3 @@
-
-
 using AdventOfCode.Y2K26;
 
 public class Day01Solver
@@ -13,15 +11,17 @@ public class Day01Solver
     }
     async IAsyncEnumerable<string?> ReadInputLines(FileStream inputFile)
     {
-        var sr = new StreamReader(inputFile);
+        using var sr = new StreamReader(inputFile);
         string? line;
         while ((line = await sr.ReadLineAsync()) is not null)
         {
             yield return line;
         }
-        sr.Close();
         yield break;
     }
+
+
+
 
     public async Task<Result<string>> Solve(string inputName)
     {
@@ -32,12 +32,45 @@ public class Day01Solver
             return new Error("Input file does not exist");
         }
 
-        var inputFile = File.OpenRead(inputPath);
+        using var inputFile = File.OpenRead(inputPath);
+
+        var idCounts = new Dictionary<string, int>();
+
         await foreach (var line in ReadInputLines(inputFile))
         {
-            Console.WriteLine(line);
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                continue;
+            }
+
+            var id = line;
+
+            if (idCounts.TryGetValue(id, out int currentCount))
+            {
+                idCounts[id] = currentCount + 1;
+            }
+            else
+            {
+                idCounts.Add(id, 0);
+            }
         }
 
-        return "";
+        var top3ids = idCounts
+            .OrderByDescending(x => x.Value)
+            .Take(3)
+            .Select(x => x.Key)
+            .ToArray();
+
+        var result = 1;
+        foreach (var id in top3ids)
+        {
+            if (!int.TryParse(id, out int idNumber))
+            {
+                return new Error($"Failed to parse id: '{idNumber}'");
+            }
+            result *= idNumber;
+        }
+
+        return result.ToString();
     }
 }

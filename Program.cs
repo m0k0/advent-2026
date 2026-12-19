@@ -3,7 +3,7 @@
 Console.Clear();
 
 var solver = new Day01Solver();
-var result = await solver.Solve("test");
+var result = await solver.Solve("full");
 
 
 if (result is Error e)
