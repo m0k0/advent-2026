@@ -2,8 +2,8 @@
 
 Console.Clear();
 
-Solver solver = new Day01Solver();
-var result = await solver.Solve("full", Variant.PartTwo);
+Solver solver = new Day02Solver();
+var result = await solver.Solve("full", Variant.PartOne);
 
 
 if (result is Error e)
